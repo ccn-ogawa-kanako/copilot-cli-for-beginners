@@ -26,6 +26,11 @@ def handle_list():
     show_books(books)
 
 
+def handle_unread():
+    books = collection.list_unread_books()
+    show_books(books)
+
+
 def handle_add():
     print("\nAdd a New Book\n")
 
@@ -65,11 +70,22 @@ Book Collection Helper
 
 Commands:
   list     - Show all books
+  unread   - Show unread books
   add      - Add a new book
   remove   - Remove a book by title
   find     - Find books by author
   help     - Show this help message
 """)
+
+
+COMMAND_HANDLERS = {
+    "list": handle_list,
+    "unread": handle_unread,
+    "add": handle_add,
+    "remove": handle_remove,
+    "find": handle_find,
+    "help": show_help,
+}
 
 
 def main():
@@ -79,19 +95,13 @@ def main():
 
     command = sys.argv[1].lower()
 
-    if command == "list":
-        handle_list()
-    elif command == "add":
-        handle_add()
-    elif command == "remove":
-        handle_remove()
-    elif command == "find":
-        handle_find()
-    elif command == "help":
-        show_help()
-    else:
+    handler = COMMAND_HANDLERS.get(command)
+    if handler is None:
         print("Unknown command.\n")
         show_help()
+        return
+
+    handler()
 
 
 if __name__ == "__main__":

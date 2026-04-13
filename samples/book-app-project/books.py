@@ -44,6 +44,10 @@ class BookCollection:
     def list_books(self) -> List[Book]:
         return self.books
 
+    def list_unread_books(self) -> List[Book]:
+        """Return all books that are not marked as read."""
+        return [book for book in self.books if not book.read]
+
     def find_book_by_title(self, title: str) -> Optional[Book]:
         for book in self.books:
             if book.title.lower() == title.lower():
